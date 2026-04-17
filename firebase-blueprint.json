@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Business": {
+      "title": "Business",
+      "description": "Ferretería o negocio registrado.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerEmail", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Usuario del sistema (dueño o empleado).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "employee"] },
+        "businessId": { "type": "string" }
+      },
+      "required": ["uid", "email", "role", "businessId"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Producto de la ferretería.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "barcode": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "businessId": { "type": "string" }
+      },
+      "required": ["name", "purchasePrice", "salePrice", "stock", "minStock", "isActive", "businessId"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Registro de una venta.",
+      "type": "object",
+      "properties": {
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "transfer"] },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "businessId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "invoiceStatus": { "type": "string", "enum": ["pending", "generated", "error"] }
+      },
+      "required": ["total", "paymentMethod", "items", "createdAt", "businessId", "createdBy", "invoiceStatus"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Registro de una compra a proveedores.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string" },
+        "total": { "type": "number" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "businessId": { "type": "string" }
+      },
+      "required": ["providerId", "total", "items", "createdAt", "businessId"]
+    },
+    "Provider": {
+      "title": "Provider",
+      "description": "Proveedor de productos.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "businessId": { "type": "string" }
+      },
+      "required": ["name", "phone", "businessId"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Cliente de la ferretería.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "businessId": { "type": "string" }
+      },
+      "required": ["name", "phone", "businessId"]
+    }
+  },
+  "firestore": {
+    "/businesses/{businessId}": {
+      "schema": "Business",
+      "description": "Información base del negocio."
+    },
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "Perfiles de usuario."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": "Product",
+      "description": "Catálogo de productos del negocio."
+    },
+    "/businesses/{businessId}/sales/{saleId}": {
+      "schema": "Sale",
+      "description": "Ventas realizadas por el negocio."
+    },
+    "/businesses/{businessId}/purchases/{purchaseId}": {
+      "schema": "Purchase",
+      "description": "Compras realizadas por el negocio."
+    },
+    "/businesses/{businessId}/providers/{providerId}": {
+      "schema": "Provider",
+      "description": "Proveedores registrados."
+    },
+    "/businesses/{businessId}/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Clientes registrados."
+    }
+  }
+}
